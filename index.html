@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CampusPass PRO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f0f4f8; overflow: hidden; }
+        .screen { display: none; height: 100vh; width: 100%; overflow-y: auto; position: relative; animation: fadeIn 0.3s ease-in-out; }
+        .active { display: flex; flex-direction: column; }
+        
+        /* Animación suave al cambiar pantalla */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Estilo Glassmorphism para la tarjeta de crédito */
+        .glass-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.18);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        /* Ocultar scrollbar pero permitir scroll */
+        ::-webkit-scrollbar { width: 0px; background: transparent; }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div id="screen-login" class="screen active bg-gradient-to-br from-blue-900 via-blue-700 to-indigo-800 text-white px-6 justify-center">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        
+        <div class="z-10 text-center mb-8">
+            <div class="w-24 h-24 bg-white rounded-2xl mx-auto flex items-center justify-center mb-6 shadow-lg transform rotate-3">
+                <i class="fas fa-university text-blue-700 text-4xl"></i>
+            </div>
+            <h1 class="text-4xl font-bold tracking-tight">CampusPass</h1>
+            <p class="text-blue-200 text-sm mt-2 font-light">Sistema de Acceso Inteligente</p>
+        </div>
+
+        <div class="z-10 bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 shadow-2xl">
+            <div class="relative mb-4">
+                <i class="fas fa-user absolute left-4 top-4 text-blue-200"></i>
+                <input type="text" placeholder="ID Estudiante" class="w-full bg-black/20 border-none rounded-xl py-3 pl-12 text-white placeholder-blue-200 focus:ring-2 focus:ring-blue-400 outline-none transition">
+            </div>
+            <div class="relative mb-6">
+                <i class="fas fa-lock absolute left-4 top-4 text-blue-200"></i>
+                <input type="password" placeholder="Contraseña" class="w-full bg-black/20 border-none rounded-xl py-3 pl-12 text-white placeholder-blue-200 focus:ring-2 focus:ring-blue-400 outline-none transition">
+            </div>
+            <button onclick="showScreen('screen-home')" class="w-full bg-white text-blue-800 font-bold py-3.5 rounded-xl shadow-lg hover:bg-blue-50 transition transform hover:scale-[1.02]">
+                INICIAR SESIÓN <i class="fas fa-arrow-right ml-2"></i>
+            </button>
+        </div>
+        <p class="text-center text-xs text-blue-300 mt-8 z-10">Universidad Internacional © 2025</p>
+    </div>
+
+    <div id="screen-home" class="screen bg-gray-50">
+        <div class="bg-white p-5 sticky top-0 z-20 shadow-sm flex justify-between items-center rounded-b-3xl">
+            <div>
+                <p class="text-xs text-gray-400 font-bold uppercase tracking-wider">Bienvenido</p>
+                <h2 class="text-xl font-bold text-blue-900">Juan Pérez</h2>
+            </div>
+            <div class="bg-blue-50 p-2 rounded-full border border-blue-100">
+                <i class="fas fa-bell text-blue-600"></i>
+            </div>
+        </div>
+
+        <div class="flex-1 p-5 pb-24">
+            <div class="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl p-5 text-white shadow-lg mb-6 flex justify-between items-center">
+                <div>
+                    <p class="text-sm opacity-80">Tu ubicación actual</p>
+                    <h3 class="font-bold text-lg"><i class="fas fa-map-marker-alt mr-1"></i> Campus Norte</h3>
+                </div>
+                <div class="text-right">
+                    <p class="text-3xl font-bold">85%</p>
+                    <p class="text-xs opacity-80">Ocupado</p>
+                </div>
+            </div>
+
+            <h3 class="font-bold text-gray-800 mb-4 text-lg">Estacionamientos</h3>
+            
+            <div class="grid grid-cols-2 gap-4">
+                <div class="bg-white p-4 rounded-xl shadow-sm border-l-4 border-red-500 flex flex-col items-center opacity-70">
+                    <i class="fas fa-car-side text-3xl text-red-400 mb-2"></i>
+                    <span class="font-bold text-gray-700">Zona A-01</span>
+                    <span class="text-xs bg-red-100 text-red-600 px-2 py-1 rounded-full mt-2 font-bold">Ocupado</span>
+                </div>
+
+                <div onclick="alert('¡Reserva iniciada! Tienes 15 min para llegar.')" class="bg-white p-4 rounded-xl shadow-md border-l-4 border-green-500 flex flex-col items-center transform hover:scale-105 transition cursor-pointer ring-2 ring-transparent hover:ring-green-400">
+                    <i class="fas fa-check-circle text-3xl text-green-500 mb-2 animate-bounce"></i>
+                    <span class="font-bold text-gray-800">Zona A-02</span>
+                    <span class="text-xs bg-green-100 text-green-700 px-3 py-1 rounded-full mt-2 font-bold">LIBRE</span>
+                </div>
+
+                 <div class="bg-white p-4 rounded-xl shadow-sm border-l-4 border-red-500 flex flex-col items-center opacity-70">
+                    <i class="fas fa-car-side text-3xl text-red-400 mb-2"></i>
+                    <span class="font-bold text-gray-700">Zona A-03</span>
+                    <span class="text-xs bg-red-100 text-red-600 px-2 py-1 rounded-full mt-2 font-bold">Ocupado</span>
+                </div>
+
+                <div onclick="showScreen('screen-qr')" class="bg-blue-600 p-4 rounded-xl shadow-lg flex flex-col items-center justify-center text-white cursor-pointer hover:bg-blue-700 transition">
+                    <i class="fas fa-qrcode text-3xl mb-2"></i>
+                    <span class="font-bold text-center leading-tight">Generar<br>Entrada</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="fixed bottom-0 w-full bg-white border-t border-gray-100 flex justify-around py-3 pb-5 z-30 rounded-t-2xl shadow-[0_-5px_20px_rgba(0,0,0,0.05)]">
+            <button class="flex flex-col items-center text-blue-600">
+                <i class="fas fa-home text-xl mb-1"></i>
+                <span class="text-[10px] font-bold">Inicio</span>
+            </button>
+            <button onclick="showScreen('screen-qr')" class="flex flex-col items-center text-gray-400 hover:text-blue-600 transition">
+                <div class="bg-blue-600 text-white rounded-full p-3 -mt-8 shadow-lg border-4 border-gray-50">
+                    <i class="fas fa-qrcode text-lg"></i>
+                </div>
+            </button>
+            <button onclick="showScreen('screen-wallet')" class="flex flex-col items-center text-gray-400 hover:text-blue-600 transition">
+                <i class="fas fa-wallet text-xl mb-1"></i>
+                <span class="text-[10px] font-bold">Pagos</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="screen-qr" class="screen bg-blue-600 items-center justify-center px-6 relative">
+        <div class="absolute top-0 left-0 w-full h-full opacity-20 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
+
+        <div class="bg-white rounded-3xl p-8 w-full max-w-sm shadow-2xl text-center z-10 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-400 to-indigo-500"></div>
+            
+            <h2 class="text-2xl font-bold text-gray-800 mb-1">Acceso Permitido</h2>
+            <p class="text-gray-500 text-sm mb-6">Acerca tu móvil a la barrera</p>
+            
+            <div class="relative inline-block">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=CampusPass-Access-Approved" class="mx-auto border-4 border-gray-100 rounded-xl p-2">
+                <div class="absolute top-0 left-0 w-full h-1 bg-red-500 shadow-[0_0_15px_rgba(255,0,0,0.5)] animate-[scan_2s_infinite]"></div>
+            </div>
+            
+            <div class="mt-6 flex justify-between items-center bg-gray-50 rounded-lg p-3">
+                <div class="text-left">
+                    <p class="text-xs text-gray-400">Matrícula</p>
+                    <p class="font-bold text-gray-700">PCB-1234</p>
+                </div>
+                <div class="h-8 w-px bg-gray-300"></div>
+                <div class="text-right">
+                    <p class="text-xs text-gray-400">Hora</p>
+                    <p class="font-bold text-gray-700" id="currentTime">12:30 PM</p>
+                </div>
+            </div>
+
+            <button onclick="showScreen('screen-home')" class="mt-6 text-blue-600 font-bold text-sm hover:underline">Cerrar</button>
+        </div>
+        
+        <style>
+            @keyframes scan { 0% {top:0} 50% {top:100%} 100% {top:0} }
+        </style>
+    </div>
+
+    <div id="screen-wallet" class="screen bg-gray-50">
+        <div class="bg-white p-5 pb-8 rounded-b-3xl shadow-sm mb-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Mi Billetera</h2>
+                <button onclick="showScreen('screen-home')" class="text-gray-400 hover:text-blue-600"><i class="fas fa-times text-xl"></i></button>
+            </div>
+            
+            <div class="glass-card rounded-2xl p-6 text-white shadow-xl bg-gradient-to-r from-gray-900 to-gray-700 relative overflow-hidden">
+                <div class="absolute top-0 right-0 -mr-10 -mt-10 w-32 h-32 bg-white opacity-10 rounded-full blur-2xl"></div>
+                
+                <div class="flex justify-between items-start mb-8">
+                    <i class="fas fa-wifi rotate-90 opacity-70"></i>
+                    <span class="font-mono font-bold italic text-lg">VISA</span>
+                </div>
+                <div class="mb-6">
+                    <p class="text-xs opacity-60 mb-1 uppercase tracking-widest">Saldo Disponible</p>
+                    <h3 class="text-3xl font-bold">$15.50</h3>
+                </div>
+                <div class="flex justify-between items-center">
+                    <p class="font-mono text-sm opacity-80">**** 4289</p>
+                    <p class="text-xs opacity-80">Juan Pérez</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="px-5">
+            <h4 class="font-bold text-gray-700 mb-4 flex items-center gap-2">
+                <i class="fas fa-history text-blue-500"></i> Movimientos
+            </h4>
+            
+            <div class="space-y-3">
+                <div class="bg-white p-4 rounded-xl shadow-sm flex justify-between items-center border border-gray-100">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-red-50 flex items-center justify-center text-red-500">
+                            <i class="fas fa-parking"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-sm text-gray-800">Salida Campus</p>
+                            <p class="text-xs text-gray-400">Hoy, 10:30 AM</p>
+                        </div>
+                    </div>
+                    <span class="font-bold text-red-500">-$0.50</span>
+                </div>
+                
+                <div class="bg-white p-4 rounded-xl shadow-sm flex justify-between items-center border border-gray-100">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-green-50 flex items-center justify-center text-green-500">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-sm text-gray-800">Recarga App</p>
+                            <p class="text-xs text-gray-400">Ayer, 18:00 PM</p>
+                        </div>
+                    </div>
+                    <span class="font-bold text-green-500">+$10.00</span>
+                </div>
+            </div>
+
+            <button class="w-full mt-6 bg-blue-600 text-white font-bold py-3 rounded-xl shadow-lg hover:bg-blue-700 transition">
+                <i class="fas fa-plus-circle mr-2"></i> Recargar Saldo
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            
+            // Actualizar hora en el QR
+            if(id === 'screen-qr') {
+                const now = new Date();
+                document.getElementById('currentTime').innerText = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            }
+        }
+    </script>
+</body>
+</html>
